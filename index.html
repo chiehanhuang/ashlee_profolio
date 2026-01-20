@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人作品集 | My Portfolio</title>
+    <style>
+        /* --- 全域設定 (Global Styles) --- */
+        :root {
+            --primary-color: #2563eb;   /* 主色調：藍色 */
+            --text-dark: #1f2937;       /* 深色文字 */
+            --text-light: #6b7280;      /* 淺色文字 */
+            --bg-light: #f3f4f6;        /* 淺灰背景 */
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- 導覽列 (Navigation) --- */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- 通用容器 (Container) --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        /* --- Hero 區域 (首屏) --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            margin-top: 0; /* 覆蓋 section 的 margin */
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* --- 關於我 (About) --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        .skills {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- 作品集 (Projects) --- */
+        .projects {
+            background: var(--bg-light);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            height: 200px;
+            background-color: #ddd; /* 預設圖片背景 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-link {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* --- 頁尾 (Footer) --- */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* --- RWD 手機適配 --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* 手機版暫時隱藏選單，簡化處理 */
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Portfolio.</div>
+            <ul class="nav-links">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#about">關於我</a></li>
+                <li><a href="#projects">作品集</a></li>
+                <li><a href="#contact">聯絡我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>你好，我是 [你的名字]</h1>
+        <p>這是一段簡短的個人介紹。例如：我是一名熱愛解決問題的後端工程師，專注於打造高效能的網頁應用。</p>
+        <a href="#projects" class="btn">查看我的作品</a>
+    </section>
+
+    <section id="about">
+        <h2>關於我</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <div style="width: 100%; height: 300px; background-color: #ddd; border-radius: 8px;"></div>
+            </div>
+            <div class="about-text">
+                <h3>專業背景</h3>
+                <p>在這裡詳細介紹你的背景。你是什麼時候開始接觸這個領域的？你有什麼特別的經歷？你對什麼充滿熱情？</p>
+                <p>我喜歡與團隊合作，並且持續學習新技術來提升產品價值。</p>
+                
+                <h4>技術技能：</h4>
+                <div class="skills">
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">React</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>精選作品</h2>
+        <div class="project-grid">
+            <article class="project-card">
+                <div class="project-image">專案圖片預覽</div>
+                <div class="project-info">
+                    <h3>專案名稱 A</h3>
+                    <p>簡短說明這個專案是用來做什麼的，解決了什麼問題，以及你使用了什麼技術。</p>
+                    <a href="#" class="project-link">查看原始碼 &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-image">專案圖片預覽</div>
+                <div class="project-info">
+                    <h3>專案名稱 B</h3>
+                    <p>這是一個電子商務網站的 API 設計，能夠承受高併發流量。</p>
+                    <a href="#" class="project-link">查看原始碼 &rarr;</a>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-image">專案圖片預覽</div>
+                <div class="project-info">
+                    <h3>專案名稱 C</h3>
+                    <p>個人部落格系統，使用靜態網站生成器製作。</p>
+                    <a href="#" class="project-link">查看原始碼 &rarr;</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>聯絡我</h2>
+        <div style="text-align: center;">
+            <p>有興趣合作嗎？隨時歡迎來信！</p>
+            <br>
+            <a href="mailto:your.email@example.com" class="btn">發送 Email 給我</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 [你的名字]. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // 簡單的平滑滾動效果 (針對舊版瀏覽器或增強體驗)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
